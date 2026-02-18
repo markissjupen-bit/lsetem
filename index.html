@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>London Stock Exchange - Инвестиции в мировые бренды</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e6eef7 100%);
+            color: #1e3a5f;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(30, 58, 95, 0.1);
+            border-bottom: 1px solid rgba(30, 58, 95, 0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1e3a5f;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-subtitle {
+            font-size: 12px;
+            color: #5a7a9a;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #1e3a5f;
+            border: 2px solid #1e3a5f;
+        }
+
+        .btn-outline:hover {
+            background: #1e3a5f;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(30, 58, 95, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 58, 95, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 100px;
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        /* Stats Counter */
+        .stats-section {
+            padding: 60px 0;
+            background: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #e6eef7 100%);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(30, 58, 95, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(30, 58, 95, 0.1);
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            color: #1e3a5f;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #5a7a9a;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Brands Section */
+        .brands-section {
+            padding: 80px 0;
+            background: #f0f4f8;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            color: #1e3a5f;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #5a7a9a;
+            margin-bottom: 50px;
+            font-size: 18px;
+        }
+
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .brand-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(30, 58, 95, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(30, 58, 95, 0.05);
+        }
+
+        .brand-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(30, 58, 95, 0.15);
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f4f8;
+        }
+
+        .brand-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            object-fit: contain;
+            background: #f8fafc;
+            padding: 10px;
+        }
+
+        .brand-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1e3a5f;
+        }
+
+        .brand-stats {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .brand-stat {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: linear-gradient(135deg, #f8fafc 0%, #e6eef7 100%);
+            border-radius: 10px;
+        }
+
+        .brand-stat-label {
+            color: #5a7a9a;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .brand-stat-value {
+            color: #1e3a5f;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .profit-positive {
+            color: #059669;
+        }
+
+        /* Live Activity Ticker */
+        .activity-ticker {
+            background: #1e3a5f;
+            color: white;
+            padding: 20px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .ticker-content {
+            display: flex;
+            animation: scroll 30s linear infinite;
+            white-space: nowrap;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .ticker-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 40px;
+            font-size: 14px;
+        }
+
+        .ticker-profit {
+            color: #6ee7b7;
+            font-weight: 600;
+        }
+
+        /* Registration Section */
+        .registration-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .registration-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #f8fafc 0%, #e6eef7 100%);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(30, 58, 95, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #1e3a5f;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #1e3a5f;
+            box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(30, 58, 95, 0.3);
+        }
+
+        /* FOMO Banner */
+        .fomo-banner {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: fixed;
+            top: 80px;
+            left: 0;
+            right: 0;
+            z-index: 999;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+            display: none;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.9; }
+        }
+
+        .fomo-text {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        /* Support Widget */
+        .support-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .support-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(30, 58, 95, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .support-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(30, 58, 95, 0.4);
+        }
+
+        .support-chat {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            width: 300px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 20px;
+            display: none;
+        }
+
+        .support-chat.active {
+            display: block;
+        }
+
+        .chat-header {
+            font-weight: 700;
+            color: #1e3a5f;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .chat-message {
+            background: #f0f4f8;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #1e3a5f;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1e3a5f;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-text {
+            opacity: 0.8;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            .brands-grid { grid-template-columns: 1fr; }
+            .header-content { flex-direction: column; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- FOMO Banner -->
+    <div class="fomo-banner" id="fomoBanner" onclick="hideFomo()">
+        <div class="fomo-text">
+            ⚡ Только что 3 инвестора заработали €2,450! Не упустите возможность — места ограничены!
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">London Stock Exchange</div>
+                    <div class="logo-subtitle">Инвестиции в мировые бренды с гарантированной доходностью</div>
+                </div>
+                <div class="nav-buttons">
+                    <a href="#login" class="btn btn-outline">Войти</a>
+                    <a href="#register" class="btn btn-primary">Начать инвестировать</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Инвестируйте в будущее мировых брендов</h1>
+                <p>Присоединяйтесь к тысячам инвесторов, которые уже зарабатывают на акциях Google, Temu, AliExpress и MasterCard</p>
+                <a href="#register" class="btn btn-primary" style="font-size: 18px; padding: 16px 40px;">Создать аккаунт</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Activity Ticker -->
+    <div class="activity-ticker">
+        <div class="ticker-content" id="ticker">
+            <!-- Generated by JS -->
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <h2 class="section-title">Наша статистика</h2>
+            <p class="section-subtitle">Реальные данные активных инвесторов</p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">74,521</div>
+                    <div class="stat-label">Активных инвесторов</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">€4.2M</div>
+                    <div class="stat-label">Общий депозит</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">€892K</div>
+                    <div class="stat-label">Заработано инвесторами</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">94.3%</div>
+                    <div class="stat-label">Успешных сделок</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section class="brands-section">
+        <div class="container">
+            <h2 class="section-title">Топовые инвестиционные активы</h2>
+            <p class="section-subtitle">Выбирайте проверенные мировые бренды для вашего портфеля</p>
+            
+            <div class="brands-grid">
+                <!-- Google -->
+                <div class="brand-card">
+                    <div class="brand-header">
+                        <img src="https://www.google.com/favicon.ico" alt="Google" class="brand-logo" onerror="this.src='https://via.placeholder.com/60/4285F4/FFFFFF?text=G'">
+                        <div class="brand-name">Google</div>
+                    </div>
+                    <div class="brand-stats">
+                        <div class="brand-stat">
+                            <span class="brand-stat-label">Инвесторов</span>
+                            <span class="brand-stat-value">24,850</span>
+                        </div>
+                        <div class="brand-stat">
+                            <span class="brand-stat-label">Общий депозит</span>
+                            <span class="brand-stat-value">€1.2M</span>
+                        </div>
+                        <div class="brand-stat">
+                            <span class="brand-stat-label">Прибыль</span>
+                            <span class="brand-stat-value profit-positive">+€156K</span>
+                        </div>
+                        <div class="brand-stat">
+                            <span class="brand-stat-label">Успешных сделок</span>
+                            <span class="brand-stat-value">22,640</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Temu -->
+                <div class="brand-card">
+                    <div class="brand-header">
+                        <img src="https://www.temu.com/favicon.ico" alt="Temu" class="brand-logo" onerror="this.src='https://via.placeholder.com/60/FB7701/FFFFFF?text=T'">
+                        <div class="brand-name">Temu</div>
+                    </div>
+                    <div class="brand-stats">
+                        <div class="brand-stat">
+                            <span class="brand-stat-label">Инвесторов</span>
+                            <span class="brand-stat-value">18,420</span>
+                        </div>
+                        <div class="brand-stat">
+                            <span class="brand-stat-label">Общий депозит</span>
+                            <span class="brand-stat-value">€890K</span>
+                        </div>
+                        <div class="brand-stat">
+                            <span class="brand-stat-label">Прибыль</span>
+                            <span class="brand-stat-value profit-positive">+€98K</span>
+                        </div>
+                        <div class="brand-stat">
+                            <span class="brand-stat-label">Успешных сделок</span>
+                            <span class="brand-stat-value">16,780</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AliExpress -->
+                <div class="brand-card">
+                    <div class="brand-header">
+                        <img src="https://www.aliexpress.com/favicon.ico" alt="AliExpress" class="brand-logo" onerror="this.src='https://via.placeholder.com/60/E43225/FFFFFF?text=A'">
+                        <div class="brand-name">AliExpress</div>
+                    </div>
+                    <div class="brand-stats">
+                        <div class="brand-stat">
+                            <span class="brand-stat-label">Инвесторов</span>
+                            <span class="brand-stat-value">31,200</span>
+                        </div>
+                        <div class="brand-stat">
+                            <span class="brand-stat-label">Общий депозит</span>
+                            <span class="brand-stat-value">€1.5M</span>
+                        </div>
+                        <div class="brand-stat">
+                            <span class="brand-stat-label">Прибыль</span>
+                            <span class="brand-stat-value profit-positive">+€234K</span>
+                        </div>
+                        <div class="brand-stat">
+                            <span class="brand-stat-label">Успешных сделок</span>
+                            <span class="brand-stat-value">28,450</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MasterCard -->
+                <div class="brand-card">
+                    <div class="brand-header">
+                        <img src="https://www.mastercard.com/favicon.ico" alt="MasterCard" class="brand-logo" onerror="this.src='https://via.placeholder.com/60/EB001B/FFFFFF?text=M'">
+                        <div class="brand-name">MasterCard</div>
+                    </div>
+                    <div class="brand-stats">
+                        <div class="brand-stat">
+                            <span class="brand-stat-label">Инвесторов</span>
+                            <span class="brand-stat-value">21,150</span>
+                        </div>
+                        <div class="brand-stat">
+                            <span class="brand-stat-label">Общий депозит</span>
+                            <span class="brand-stat-value">€980K</span>
+                        </div>
+                        <div class="brand-stat">
+                            <span class="brand-stat-label">Прибыль</span>
+                            <span class="brand-stat-value profit-positive">+€127K</span>
+                        </div>
+                        <div class="brand-stat">
+                            <span class="brand-stat-label">Успешных сделок</span>
+                            <span class="brand-stat-value">19,280</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section class="registration-section" id="register">
+        <div class="container">
+            <h2 class="section-title">Начните инвестировать прямо сейчас</h2>
+            <p class="section-subtitle">Создайте аккаунт за 2 минуты и получите доступ к топовым активам</p>
+            
+            <div class="registration-container">
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <label for="firstName">Имя</label>
+                        <input type="text" id="firstName" name="firstName" required placeholder="Введите ваше имя">
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Фамилия</label>
+                        <input type="text" id="lastName" name="lastName" required placeholder="Введите вашу фамилию">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Электронная почта</label>
+                        <input type="email" id="email" name="email" required placeholder="example@mail.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Номер телефона</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+7 (999) 999-99-99">
+                    </div>
+                    <button type="submit" class="submit-btn">Создать инвестиционный аккаунт</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">© 2024 London Stock Exchange. Все права защищены. Инвестиции связаны с рисками.</p>
+        </div>
+    </footer>
+
+    <!-- Support Widget -->
+    <div class="support-widget">
+        <div class="support-chat" id="supportChat">
+            <div class="chat-header">Техническая поддержка</div>
+            <div class="chat-message">Здравствуйте! Чем могу помочь?</div>
+            <div class="chat-message">Мы онлайн 24/7 для наших инвесторов.</div>
+        </div>
+        <button class="support-button" onclick="toggleSupport()">💬</button>
+    </div>
+
+    <script>
+        // Live ticker data
+        const names = ['Александр', 'Мария', 'Дмитрий', 'Елена', 'Сергей', 'Анна', 'Михаил', 'Ольга', 'Владимир', 'Татьяна'];
+        const actions = ['внес депозит', 'закрыл сделку', 'получил прибыль', 'инвестировал в'];
+        const amounts = ['€500', '€1,200', '€2,500', '€750', '€3,000', '€1,800'];
+        const brands = ['Google', 'Temu', 'AliExpress', 'MasterCard'];
+
+        function generateTicker() {
+            const ticker = document.getElementById('ticker');
+            let content = '';
+            
+            for (let i = 0; i < 20; i++) {
+                const name = names[Math.floor(Math.random() * names.length)];
+                const action = actions[Math.floor(Math.random() * actions.length)];
+                const amount = amounts[Math.floor(Math.random() * amounts.length)];
+                const brand = brands[Math.floor(Math.random() * brands.length)];
+                
+                let text = '';
+                if (action === 'получил прибыль') {
+                    text = `${name} ${action} <span class="ticker-profit">+${amount}</span> на ${brand}`;
+                } else if (action === 'внес депозит' || action === 'инвестировал в') {
+                    text = `${name} ${action} ${amount} в ${brand}`;
+                } else {
+                    text = `${name} ${action} на ${brand} с прибылью <span class="ticker-profit">+${amount}</span>`;
+                }
+                
+                content += `<div class="ticker-item">${text} •</div>`;
+            }
+            
+            ticker.innerHTML = content + content; // Duplicate for seamless loop
+        }
+
+        generateTicker();
+
+        // FOMO Banner
+        setTimeout(() => {
+            document.getElementById('fomoBanner').style.display = 'block';
+        }, 5000);
+
+        function hideFomo() {
+            document.getElementById('fomoBanner').style.display = 'none';
+            setTimeout(() => {
+                document.getElementById('fomoBanner').style.display = 'block';
+            }, 30000);
+        }
+
+        // Support toggle
+        function toggleSupport() {
+            const chat = document.getElementById('supportChat');
+            chat.classList.toggle('active');
+        }
+
+        // Form submission
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Регистрация успешна! Добро пожаловать в London Stock Exchange.');
+        });
+
+        // Phone mask
+        document.getElementById('phone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.startsWith('7')) value = value.substring(1);
+            if (value.length > 0) {
+                let formatted = '+7';
+                if (value.length > 0) formatted += ' (' + value.substring(0, 3);
+                if (value.length >= 3) formatted += ') ' + value.substring(3, 6);
+                if (value.length >= 6) formatted += '-' + value.substring(6, 8);
+                if (value.length >= 8) formatted += '-' + value.substring(8, 10);
+                e.target.value = formatted;
+            }
+        });
+    </script>
+</body>
+</html>
